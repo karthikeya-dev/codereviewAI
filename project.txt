@@ -1,0 +1,17 @@
+#first create a project
+
+#install libraries
+------------------------
+pip install pylint
+pip install flake8
+pip install radon
+pip install openai
+
+Purpose of Each Library
+--------------------
+Library	Purpose
+pylint	Detect coding issues
+flake8	Style checking
+radon	Complexity analysis
+openai	AI suggestions
+

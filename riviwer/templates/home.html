@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Code Reviewer</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin: 40px;
+            background: #f4f4f4;
+        }
+
+        textarea{
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .box{
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        pre{
+            background: #eee;
+            padding: 15px;
+            overflow-x: auto;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>AI Code Reviewer</h1>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Analyze Code
+        </button>
+
+    </form>
+
+
+    {% if results %}
+
+        <div class="box">
+
+            <h2>Pylint Issues</h2>
+
+            <ul>
+
+                {% for issue in results.pylint %}
+
+                    <li>{{ issue }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+
+        <div class="box">
+
+            <h2>Flake8 Issues</h2>
+
+            <ul>
+
+                {% for issue in results.flake8 %}
+
+                    <li>{{ issue }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+
+        <div class="box">
+
+            <h2>Complexity Analysis</h2>
+
+            <ul>
+
+                {% for item in results.complexity %}
+
+                    <li>
+
+                        Function:
+                        <b>{{ item.function }}</b>
+
+                        →
+                        Complexity:
+                        <b>{{ item.complexity }}</b>
+
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+
+        <div class="box">
+
+            <h2>Corrected Code</h2>
+
+            <pre>{{ results.corrected_code }}</pre>
+
+        </div>
+
+    {% endif %}
+
+</body>
+
+</html>
